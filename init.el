@@ -116,9 +116,6 @@
 
 (use-package emacs
 
-  :mode
-  ("\\.ya?ml\\'" . yaml-ts-mode)
-
   :custom
 
   ;; Enable indentation+completion using the TAB key.
@@ -227,7 +224,6 @@
 
 ;;configure LSP-related things
 
-(use-package markdown-mode :ensure t :defer t)
 (use-package dotenv-mode
   :ensure t
   :defer t
@@ -258,6 +254,22 @@
              for c in colors
              for r = (format "^\\([^%c\n]+%c\\)\\{%d\\}" separator separator i)
              do (font-lock-add-keywords nil `((,r (1 '(face (:foreground ,c)))))))))
+
+
+(use-package yaml-ts-mode
+  :ensure nil
+  :defer t
+
+  :mode "\\.ya?ml\\'"
+  )
+
+(use-package markdown-ts-mode
+  :ensure nil
+  :defer t
+
+  :mode "\\.\\(?:md\\|markdown\\|mdx\\)\\'"
+  )
+
 
 (use-package csv-mode
   :ensure t
