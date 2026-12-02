@@ -161,6 +161,9 @@
  	   ("JSON" (derived-mode . json-mode))
 	   ("Markdown" (mode . markdown-mode))
 	   ("Make" (derived-mode . makefile-gmake-mode))
+	   ("Docker" (or (derived-mode . docker-compose-ts-mode)
+			 (derived-mode . dockerfile-ts-mode)))
+	   ("YAML" (derived-mode . yaml-ts-mode))
            ("Code" (derived-mode . prog-mode))
 	   )))
   (add-hook 'ibuffer-mode-hook
@@ -235,6 +238,12 @@
 
 (use-package nix-ts-mode :ensure t :defer t :mode "\\.nix\\'")
 
+(define-derived-mode docker-compose-ts-mode yaml-ts-mode "Compose")
+
+(add-to-list 'auto-mode-alist
+             '("\\(?:docker-\\)?compose\\(?:\\.[^/]*\\)?\\.ya?ml\\'" . docker-compose-ts-mode))
+
+
 (use-package color :defer t)
 
 (defun my/csv-highlight (&optional separator)
@@ -298,7 +307,8 @@
   :init
   (setq eglot-max-file-watches most-positive-fixnum)
 
-  :hook (prog-mode . eglot-ensure)
+  :hook
+  (prog-mode . eglot-ensure)
 
   :config
   ;; (add-to-list 'eglot-server-programs
@@ -310,6 +320,8 @@
   (add-to-list 'eglot-server-programs
                '(json-ts-mode . ("vscode-json-languageserver" "--stdio"
 				 :initializationOptions (:provideFormatter t))))
+  (add-to-list 'eglot-server-programs
+	       '(docker-compose-ts-mode . ("docker-compose-langserver" "start" "--stdio")))
 
   ;; https://github.com/owenrumney/make-ls
   (add-to-list 'eglot-server-programs
