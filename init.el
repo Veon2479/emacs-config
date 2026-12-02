@@ -267,14 +267,13 @@
   (csv-mode . my/csv-highlight)
   )
 
-(use-package treesit-auto
-  :ensure t
-
-  :config
-  (global-treesit-auto-mode)
+(use-package treesit
+  :ensure nil
 
   :custom
-  (treesit-auto-install 'prompt)
+  (treesit-enabled-modes t)
+  (treesit-auto-install-grammar 'ask)
+
   )
 
 (use-package treesit-fold
