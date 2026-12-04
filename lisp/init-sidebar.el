@@ -26,7 +26,7 @@
 	   ("Dired" (mode . dired-mode))
            ("Org" (mode . org-mode))
  	   ("JSON" (derived-mode . json-mode))
-	   ("Markdown" (mode . markdown-mode))
+	   ("Markdown" (derived-mode . markdown-mode))
 	   ("Make" (derived-mode . makefile-gmake-mode))
 	   ("Docker" (or (derived-mode . docker-compose-ts-mode)
 			 (derived-mode . dockerfile-ts-mode)))
