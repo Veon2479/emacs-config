@@ -27,6 +27,7 @@
            ("Org" (mode . org-mode))
  	   ("JSON" (derived-mode . json-mode))
 	   ("Markdown" (derived-mode . markdown-mode))
+	   ("TOML" (derived-mode . toml-mode))
 	   ("Make" (derived-mode . makefile-gmake-mode))
 	   ("Docker" (or (derived-mode . docker-compose-ts-mode)
 			 (derived-mode . dockerfile-ts-mode)))
