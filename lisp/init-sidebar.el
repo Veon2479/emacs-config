@@ -32,6 +32,7 @@
 	   ("Docker" (or (derived-mode . docker-compose-ts-mode)
 			 (derived-mode . dockerfile-ts-mode)))
 	   ("YAML" (derived-mode . yaml-ts-mode))
+	   ("Python" (derived-mode . python-mode))
            ("Code" (derived-mode . prog-mode))
 	   )))
   (add-hook 'ibuffer-mode-hook
