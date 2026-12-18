@@ -66,6 +66,13 @@
   :mode "\\.\\(?:md\\|markdown\\|mdx\\)\\'"
   )
 
+(use-package json-ts-mode
+  :ensure t
+  :defer t
+  :mode "\\.json\\..*\\'"
+  )
+
+
 
 (use-package color :defer t)
 
